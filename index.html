@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101619">
+  <title>Volcano Tungurahua — Eruption Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="simulator">
+    <canvas id="world" aria-label="Animated view of Tungurahua volcano and the Baños valley"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Tungurahua field station home"><span class="brand-mark">▲</span><span>FIELD<span class="brand-light">STATION</span><small>ECUADOR · 1.47° S / 78.44° W</small></span></a>
+      <div class="top-center"><span class="live-dot"></span><span id="statusText">OBSERVATION MODE</span><span class="separator">/</span><span id="clock">14:32:08</span></div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle ambient sound" title="Toggle ambient sound"><span id="soundIcon">♪</span><span id="soundLabel">SOUND OFF</span></button>
+    </header>
+
+    <section class="heading"><div class="eyebrow"><span class="eyebrow-line"></span>ACTIVE VOLCANO · ECUADOR</div><h1>TUNGURAHUA<span class="title-period">.</span></h1><p>Read the mountain. Protect the valley.</p></section>
+
+    <div class="location-tag"><span class="tag-cross">+</span><span>VOLCÁN<br><b>TUNGURAHUA</b></span><i>5,023 m</i></div>
+    <div class="town-tag"><span class="town-dot"></span>BAÑOS DE AGUA SANTA <span>· 8.4 KM</span></div>
+
+    <section class="telemetry glass" aria-label="Volcano telemetry">
+      <div class="panel-kicker"><span>LIVE TELEMETRY</span><span class="signal"><i></i><i></i><i></i><i></i></span></div>
+      <div class="metric primary-metric"><div><label>SEISMIC ACTIVITY</label><strong id="seismicValue">LOW <em>· 1.8</em></strong></div><div class="sparkline"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path id="sparkPath" d="M0 26 L10 23 L20 25 L30 18 L40 24 L50 20 L60 22 L70 12 L80 19 L90 20 L100 14 L110 19 L120 16"/></svg></div></div>
+      <div class="metric"><div><label>ASH PLUME</label><strong id="plumeValue">0.8 <em>km high</em></strong></div><span class="metric-icon">↗</span></div>
+      <div class="metric"><div><label>WIND AT SUMMIT</label><strong id="windValue">ENE <em>· 12 km/h</em></strong></div><span class="wind-arrow" id="windArrow">↗</span></div>
+      <div class="metric"><div><label>ALERT LEVEL</label><strong id="alertValue" class="alert-low">GREEN <em>· watch</em></strong></div><span class="status-pill" id="alertPill">NOMINAL</span></div>
+      <div class="panel-foot"><span>IG-EPN MONITORING NETWORK</span><span class="online"><i></i> ONLINE</span></div>
+    </section>
+
+    <section class="bottom-ui">
+      <div class="event-log glass"><div class="panel-kicker"><span>FIELD LOG</span><span id="logTime">14:31:52</span></div><div class="log-entry"><span class="log-time">14:31:52</span><span class="log-bullet"></span><span id="logText">All stations reporting nominal activity.</span></div><div class="log-entry muted-entry"><span class="log-time">14:28:10</span><span class="log-bullet"></span><span>Light gas plume observed at summit.</span></div></div>
+      <div class="control-deck glass"><div class="control-top"><div><div class="panel-kicker">SCENARIO CONTROL</div><div class="scenario-name" id="scenarioName">Quiet mountain <span>· monitoring</span></div></div><div class="elapsed"><span class="live-dot"></span> <span id="elapsed">00:00</span></div></div><div class="actions"><button class="erupt-button" id="eruptButton"><span class="button-symbol">◉</span><span id="eruptLabel">INITIATE ERUPTION</span><span class="keycap">SPACE</span></button><button class="action-button" id="alertButton"><span class="action-symbol">△</span><span>RAISE ALERT</span></button><button class="action-button" id="evacButton"><span class="action-symbol">↗</span><span>EVACUATE TOWN</span></button><button class="reset-button" id="resetButton" aria-label="Reset simulation" title="Reset simulation">↺</button></div><div class="safety-row"><span>VALLEY SAFETY</span><div class="safety-track"><i id="safetyBar"></i></div><b id="safetyValue">100%</b><span class="people-count" id="peopleCount">0 / 18,000 EVACUATED</span></div></div>
+      <div class="right-controls"><button class="zoom-button" id="zoomButton" aria-label="Toggle camera zoom">＋ <span>ZOOM</span></button><div class="scale">0 <span></span> 2 KM</div></div>
+    </section>
+    <div class="disclaimer">SIMULATION · NOT A REAL-TIME HAZARD WARNING <span> · </span> FOLLOW ECUADOR CIVIL DEFENSE FOR OFFICIAL GUIDANCE</div>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
